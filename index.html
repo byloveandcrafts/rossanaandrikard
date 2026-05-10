@@ -1,0 +1,4706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rossana & Rikard — Flight to Forever</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Special+Elite&family=Oswald:wght@200;300;400;500&family=EB+Garamond:ital,wght@0,400;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0D1B3E;
+      --navy-mid: #162447;
+      --navy-light: #1F3A6E;
+      --blue: #4A90C4;
+      --blue-mid: #5BA3D9;
+      --blue-light: #AED6F1;
+      --powder: #D6EAF8;
+      --powder-soft: #EBF5FB;
+      --white: #FFFFFF;
+      --off-white: #F4F8FB;
+      --stamp-red: #C0392B;
+      --gold-acc: #D4A853;
+      --text-dark: #0D1B3E;
+      --text-mid: #2E6A9E;
+      --text-soft: #7EB3D8;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'EB Garamond', serif;
+      background: var(--navy);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='16'%3E✈%3C/text%3E%3C/svg%3E") 12 12, auto;
+    }
+
+    /* ═══════════════════════════════
+   PASSPORT INTRO OVERLAY
+═══════════════════════════════ */
+    #passport-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(145deg, #0D1B3E 0%, #162447 50%, #1F3A6E 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 28px;
+      transition: opacity 0.9s ease;
+    }
+
+    #passport-overlay.exit {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .passport-book-wrap {
+      position: relative;
+      width: min(300px, 82vw);
+      aspect-ratio: 1/1.42;
+      perspective: 2000px;
+      opacity: 0;
+      animation: riseUp 0.9s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .passport-page {
+      position: absolute;
+      inset: 0;
+      background: #EBF5FB;
+      border-radius: 3px 14px 14px 3px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      z-index: 1;
+      overflow: hidden;
+      box-shadow: inset -6px 0 18px rgba(0, 0, 0, 0.08), 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .page-security-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(74, 144, 196, 0.05) 18px, rgba(74, 144, 196, 0.05) 19px),
+        repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(74, 144, 196, 0.05) 18px, rgba(74, 144, 196, 0.05) 19px);
+      pointer-events: none;
+    }
+
+    .page-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Special Elite', monospace;
+      font-size: 160px;
+      color: var(--blue);
+      opacity: 0.04;
+      font-weight: bold;
+      pointer-events: none;
+      letter-spacing: -5px;
+    }
+
+    .passport-data-page {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--navy-light);
+      padding-bottom: 6px;
+    }
+
+    .dp-country {
+      font-family: 'Special Elite', monospace;
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .dp-type-badge {
+      font-family: 'Special Elite', monospace;
+      font-size: 7px;
+      background: var(--navy);
+      color: #fff;
+      padding: 2px 7px;
+      letter-spacing: 2px;
+    }
+
+    .dp-photo-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .dp-photo-frame {
+      width: 72px;
+      flex-shrink: 0;
+      border: 2px solid var(--navy);
+      background: var(--powder);
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--blue-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dp-photo-frame::after {
+      content: 'PHOTO';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Special Elite', monospace;
+      font-size: 6px;
+      letter-spacing: 2px;
+      color: var(--navy-light);
+      opacity: 0.5;
+    }
+
+    .dp-info {
+      flex: 1;
+    }
+
+    .dp-field {
+      margin-bottom: 6px;
+    }
+
+    .dp-lbl {
+      font-family: 'Special Elite', monospace;
+      font-size: 6px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: block;
+    }
+
+    .dp-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      color: var(--navy);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .dp-val.names {
+      font-size: 15px;
+      font-style: italic;
+    }
+
+    .dp-mrz {
+      border-top: 2px solid var(--navy);
+      padding-top: 6px;
+      font-family: 'Special Elite', monospace;
+      font-size: 7px;
+      letter-spacing: 1.5px;
+      color: var(--navy-mid);
+      line-height: 1.9;
+      word-break: break-all;
+      background: rgba(74, 144, 196, 0.06);
+      padding: 5px 6px;
+    }
+
+    /* Passport COVER */
+    .passport-cover {
+      position: absolute;
+      inset: 0;
+      border-radius: 3px 14px 14px 3px;
+      background: linear-gradient(165deg, #162447 0%, #0D1B3E 60%, #0a1528 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 18px 22px;
+      overflow: hidden;
+      z-index: 5;
+      transform-origin: left center;
+      transition: transform 1.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+      transform-style: preserve-3d;
+    }
+
+    .passport-book-wrap.open .passport-cover {
+      transform: rotateY(-135deg);
+    }
+
+    .cover-texture {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .cover-spine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 16px;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.08) 50%, transparent);
+      border-right: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .cover-inner-border {
+      position: absolute;
+      top: 12px;
+      left: 22px;
+      right: 12px;
+      bottom: 12px;
+      border: 1px solid rgba(174, 214, 241, 0.15);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .cover-shimmer {
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 5s infinite 2s;
+    }
+
+    @keyframes shimmer {
+      0% {
+        left: -150%;
+      }
+
+      60%,
+      100% {
+        left: 220%;
+      }
+    }
+
+    .cover-top {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-republic {
+      font-family: 'Special Elite', monospace;
+      font-size: 8px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(174, 214, 241, 0.6);
+      margin-bottom: 4px;
+    }
+
+    .cover-title-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 11px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(174, 214, 241, 0.85);
+    }
+
+    .cover-emblem {
+      position: relative;
+      z-index: 2;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(174, 214, 241, 0.3);
+      outline: 1px dashed rgba(174, 214, 241, 0.18);
+      outline-offset: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(174, 214, 241, 0.06);
+    }
+
+    .emblem-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-style: italic;
+      color: rgba(174, 214, 241, 0.7);
+      letter-spacing: -1px;
+    }
+
+    .cover-bottom {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-name-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .cover-passport-word {
+      font-family: 'Special Elite', monospace;
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(174, 214, 241, 0.5);
+    }
+
+    .cover-stamp-seal {
+      position: absolute;
+      bottom: 18px;
+      right: 14px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px double rgba(212, 168, 83, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      animation: stampApply 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.8s forwards;
+      transform-origin: center;
+    }
+
+    .cover-stamp-seal::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 168, 83, 0.4);
+    }
+
+    .seal-text {
+      font-family: 'Special Elite', monospace;
+      font-size: 5.5px;
+      letter-spacing: 1px;
+      text-align: center;
+      color: rgba(212, 168, 83, 0.7);
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    @keyframes stampApply {
+      0% {
+        opacity: 0;
+        transform: scale(3) rotate(-20deg);
+      }
+
+      60% {
+        opacity: 1;
+        transform: scale(0.92) rotate(-20deg);
+      }
+
+      100% {
+        opacity: 0.85;
+        transform: scale(1) rotate(-20deg);
+      }
+    }
+
+    @keyframes riseUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .overlay-text {
+      text-align: center;
+      opacity: 0;
+      animation: riseUp 0.8s 0.7s ease forwards;
+    }
+
+    .overlay-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(174, 214, 241, 0.55);
+      letter-spacing: 3px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .overlay-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(22px, 5vw, 32px);
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    #enter-btn-wrap {
+      opacity: 0;
+      animation: riseUp 0.8s 1.1s ease forwards;
+      transition: opacity 0.3s;
+    }
+
+    .enter-btn {
+      background: transparent;
+      border: 1.5px solid rgba(174, 214, 241, 0.5);
+      color: rgba(255, 255, 255, 0.9);
+      font-family: 'Special Elite', monospace;
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      padding: 14px 44px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .enter-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(174, 214, 241, 0.08);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    .enter-btn:hover::before {
+      transform: translateX(0);
+    }
+
+    .enter-btn:hover {
+      border-color: rgba(174, 214, 241, 0.9);
+      color: #fff;
+    }
+
+    /* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: rgba(13, 27, 62, 0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(74, 144, 196, 0.18);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 4%;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--blue-light);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .nav-brand span {
+      color: var(--powder);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Special Elite', monospace;
+      font-size: 9px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: rgba(174, 214, 241, 0.55);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-light);
+    }
+
+    .nav-rsvp {
+      font-family: 'Special Elite', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border: 1px solid rgba(174, 214, 241, 0.4);
+      color: var(--blue-light);
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .nav-rsvp:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--blue-light);
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    @media(max-width:720px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: rgba(13, 27, 62, 0.98);
+        backdrop-filter: blur(20px);
+        padding: 1.5rem 4%;
+        gap: 0;
+        z-index: 199;
+        border-bottom: 1px solid rgba(74, 144, 196, 0.18);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 0.9rem 0;
+        border-bottom: 1px solid rgba(74, 144, 196, 0.1);
+        font-size: 10px;
+      }
+
+      .nav-links a:last-child {
+        border-bottom: none;
+      }
+    }
+
+    /* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0D1B3E 0%, #162447 55%, #1A2E5E 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 4% 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--dur, 3s) var(--del, 0s) infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: 0.15;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: var(--op, 0.7);
+        transform: scale(1.4);
+      }
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(74, 144, 196, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 144, 196, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .hero-arc {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+    }
+
+    .hero-stamp-deco {
+      position: absolute;
+      top: 15%;
+      right: 5%;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px double rgba(74, 144, 196, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.35;
+    }
+
+    .hero-stamp-deco::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(74, 144, 196, 0.3);
+    }
+
+    .hero-stamp-inner {
+      font-family: 'Special Elite', monospace;
+      font-size: 5.5px;
+      letter-spacing: 1px;
+      text-align: center;
+      color: var(--blue-light);
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Special Elite', monospace;
+      font-size: 9px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 28px;
+      animation: riseUp 1s 0.1s ease both;
+    }
+
+    .hero-names {
+      animation: riseUp 1s 0.22s ease both;
+    }
+
+    .hero-name-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3.8rem, 12vw, 9rem);
+      line-height: 0.92;
+      color: var(--white);
+      display: block;
+      text-shadow: 0 0 60px rgba(174, 214, 241, 0.12);
+    }
+
+    .hero-ampersand {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 3.5vw, 2.8rem);
+      color: var(--blue-light);
+      letter-spacing: 6px;
+      margin: 6px 0;
+    }
+
+    .hero-passport-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(174, 214, 241, 0.15);
+      margin: 2.2rem 0 1.8rem;
+      animation: riseUp 1s 0.4s ease both;
+    }
+
+    .hps-cell {
+      padding: 14px 22px;
+      text-align: center;
+      border-right: 1px solid rgba(174, 214, 241, 0.12);
+    }
+
+    .hps-cell:last-child {
+      border-right: none;
+    }
+
+    .hps-lbl {
+      font-family: 'Special Elite', monospace;
+      font-size: 6.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .hps-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(13px, 2vw, 17px);
+      color: var(--powder);
+      font-style: italic;
+    }
+
+
+    .hero-plane {
+      position: absolute;
+      font-size: 24px;
+      animation: flyPlane 20s linear infinite;
+      top: 18%;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    @keyframes flyPlane {
+      from {
+        left: -60px;
+      }
+
+      to {
+        left: 110%;
+      }
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: riseUp 2s 1.4s ease both;
+    }
+
+    .scroll-cue-text {
+      font-family: 'Special Elite', monospace;
+      font-size: 7px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 42px;
+      background: linear-gradient(to bottom, var(--blue), transparent);
+      animation: pulseBar 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseBar {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: scaleY(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1.15);
+      }
+    }
+
+    /* ═══════════════════════════════
+   SHARED SECTION STYLES
+═══════════════════════════════ */
+    section {
+      padding: 7rem 4%;
+    }
+
+    .s-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .s-head {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .s-tag {
+      font-family: 'Special Elite', monospace;
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .s-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .s-title em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    .s-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 180px;
+      margin: 1.4rem auto 0;
+    }
+
+    .s-divider::before,
+    .s-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(74, 144, 196, 0.25);
+    }
+
+    .s-divider-icon {
+      color: var(--blue-mid);
+      font-size: 12px;
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .d1 {
+      transition-delay: 0.12s;
+    }
+
+    .d2 {
+      transition-delay: 0.24s;
+    }
+
+    .d3 {
+      transition-delay: 0.36s;
+    }
+
+    /* ═══════════════════════════════
+   BOARDING PASS — VENUE
+═══════════════════════════════ */
+    #venue {
+      background: linear-gradient(160deg, #EBF5FB 0%, #D6EAF8 50%, #AED6F1 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #venue::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(13, 27, 62, 0.05) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+    }
+
+    .bp-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Two boarding passes side by side on desktop */
+    .bp-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem;
+      width: 100%;
+      max-width: 980px;
+    }
+
+    .boarding-pass {
+      width: 100%;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(13, 27, 62, 0.16), 0 4px 16px rgba(13, 27, 62, 0.07);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 14px 170px;
+      position: relative;
+    }
+
+    /* LEFT SIDE */
+    .bp-left {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bp-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, var(--blue) 100%);
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bp-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .bp-header::after {
+      content: '✈';
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 52px;
+      opacity: 0.07;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .bp-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bp-airline {
+      font-family: 'Special Elite', monospace;
+      font-size: 8px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .bp-flight-num {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      font-family: 'Special Elite', monospace;
+      font-size: 8px;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.65);
+      border-radius: 20px;
+    }
+
+    .bp-route {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 22px 12px;
+    }
+
+    .bp-iata-grp {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .bp-iata-grp.right {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .bp-iata {
+      font-family: 'Special Elite', monospace;
+      font-size: clamp(22px, 3.5vw, 36px);
+      color: var(--navy);
+      letter-spacing: 3px;
+      line-height: 1;
+    }
+
+    .bp-city {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(9px, 1.4vw, 12px);
+      color: var(--text-soft);
+      font-style: italic;
+    }
+
+    .bp-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .bp-flight-line {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .bp-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(74, 144, 196, 0.4);
+    }
+
+    .bp-dash {
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(to right, rgba(74, 144, 196, 0.3), var(--blue), rgba(74, 144, 196, 0.3));
+    }
+
+    .bp-plane-ico {
+      font-size: 16px;
+      color: var(--blue);
+    }
+
+    /* Fields — 2-column grid */
+    .bp-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 12px 22px 18px;
+      gap: 12px 10px;
+      border-top: 1px dashed rgba(74, 144, 196, 0.25);
+    }
+
+    .bp-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .bp-field.full {
+      grid-column: 1/-1;
+    }
+
+    .bp-lbl {
+      font-family: 'Special Elite', monospace;
+      font-size: 5.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .bp-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(11px, 1.6vw, 14px);
+      color: var(--navy);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .bp-val.big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(14px, 2.2vw, 20px);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* TEAR */
+    .bp-tear {
+      background: repeating-linear-gradient(to bottom,
+          rgba(74, 144, 196, 0.22) 0px, rgba(74, 144, 196, 0.22) 5px,
+          transparent 5px, transparent 11px);
+      position: relative;
+    }
+
+    .bp-tear::before,
+    .bp-tear::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(160deg, #EBF5FB, #D6EAF8);
+    }
+
+    .bp-tear::before {
+      top: -9px;
+    }
+
+    .bp-tear::after {
+      bottom: -9px;
+    }
+
+    /* RIGHT STUB — concentric circle design */
+    .bp-right {
+      background: linear-gradient(175deg, var(--powder-soft) 0%, var(--powder) 55%, var(--blue-light) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 10px;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* concentric circles decoration */
+    .bp-right::before {
+      content: '';
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(13, 27, 62, 0.07);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow:
+        0 0 0 30px rgba(13, 27, 62, 0.035),
+        0 0 0 60px rgba(13, 27, 62, 0.018);
+      pointer-events: none;
+    }
+
+    .bp-monogram {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px solid rgba(13, 27, 62, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 14px rgba(13, 27, 62, 0.1);
+    }
+
+    .bp-mono-init {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--navy);
+    }
+
+    .bp-stub-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(13px, 2.5vw, 16px);
+      color: var(--navy);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      line-height: 1.3;
+      font-style: italic;
+    }
+
+    .bp-stub-lbl {
+      font-family: 'Special Elite', monospace;
+      font-size: 5.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      font-weight: 600;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bp-barcode {
+      display: flex;
+      gap: 1.5px;
+      align-items: flex-end;
+      height: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bp-bar {
+      background: rgba(13, 27, 62, 0.32);
+      border-radius: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .bp-gate {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 7px;
+      padding: 6px 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      z-index: 1;
+      min-width: 62px;
+    }
+
+    .bp-gate-lbl {
+      font-family: 'Special Elite', monospace;
+      font-size: 5.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .bp-gate-val {
+      font-family: 'Special Elite', monospace;
+      font-size: 12px;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .bp-tags {
+      display: flex;
+      gap: 3px;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .bp-tag {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(13, 27, 62, 0.15);
+      border-radius: 20px;
+      padding: 3px 8px;
+      font-family: 'Special Elite', monospace;
+      font-size: 5.5px;
+      letter-spacing: 1px;
+      color: var(--navy-mid);
+      text-align: center;
+    }
+
+    /* in-stub directions button */
+    .bp-stub-directions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Special Elite', monospace;
+      font-size: 7px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      background: var(--navy);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 9px 16px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      justify-content: center;
+      transition: background 0.25s, border-color 0.25s;
+      margin-top: 2px;
+    }
+
+    .bp-stub-directions:hover {
+      background: var(--blue);
+      border-color: var(--blue-light);
+    }
+
+    /* hide the old standalone directions link below the cards */
+    .bp-directions-link {
+      display: none;
+    }
+
+    /* right stub inner groupings */
+    .bp-right-identity {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bp-right-details {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bp-directions-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Special Elite', monospace;
+      font-size: 9px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+      border: 1px solid rgba(13, 27, 62, 0.25);
+      padding: 12px 28px;
+      transition: all 0.25s;
+    }
+
+    .bp-directions-link:hover {
+      background: var(--navy);
+      color: var(--powder);
+      border-color: var(--navy);
+    }
+
+    /* ══════════════════════════════════════
+   MOBILE — dome circle split across both stubs
+══════════════════════════════════════ */
+    @media(max-width:720px) {
+
+      .bp-duo {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+        position: relative;
+      }
+
+      /* each card is fully rounded and independent */
+      .bp-duo .boarding-pass:first-child {
+        border-radius: 20px;
+      }
+
+      .bp-duo .boarding-pass:last-child {
+        border-radius: 20px;
+      }
+
+      .boarding-pass {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      /* hide the vertical tear line */
+      .bp-tear {
+        display: none;
+      }
+
+      /* both stubs: same compact horizontal strip, overflow hidden to clip circle */
+      .bp-right {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        padding: 20px 18px;
+        gap: 16px;
+        border-top: 1.5px dashed rgba(74, 144, 196, 0.3);
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* both stubs get the same consistent gradient */
+      .boarding-pass:first-child .bp-right,
+      .boarding-pass:last-child .bp-right {
+        background: linear-gradient(175deg, var(--powder-soft) 0%, var(--powder) 55%, var(--blue-light) 100%);
+      }
+
+      /* THE SHARED DOME CIRCLE
+     On ceremony stub: ::before draws the FULL circle but overflow:hidden
+     clips it to show only the top half (dome shape).
+     On reception stub: same circle positioned so only the bottom half shows. */
+
+      /* disable desktop ::before */
+      .bp-right::before {
+        display: none;
+      }
+
+      /* disable identity ::before from previous attempt */
+      .bp-right-identity::before {
+        display: none;
+      }
+
+      /* ceremony stub — dome rises from the bottom (top half of circle visible) */
+      .boarding-pass:first-child .bp-right::after {
+        content: '';
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 2px solid rgba(13, 27, 62, 0.18);
+        bottom: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow:
+          0 0 0 28px rgba(13, 27, 62, 0.07),
+          0 0 0 56px rgba(13, 27, 62, 0.045),
+          0 0 0 84px rgba(13, 27, 62, 0.022);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* reception stub — dome drops from the top (bottom half of circle visible) */
+      .boarding-pass:last-child .bp-right::after {
+        content: '';
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 2px solid rgba(13, 27, 62, 0.18);
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow:
+          0 0 0 28px rgba(13, 27, 62, 0.07),
+          0 0 0 56px rgba(13, 27, 62, 0.045),
+          0 0 0 84px rgba(13, 27, 62, 0.022);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* all stub content above the circle */
+      .bp-right-identity,
+      .bp-right-details {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* identity group */
+      .bp-right-identity {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+
+      .bp-monogram {
+        width: 62px;
+        height: 62px;
+      }
+
+      .bp-stub-name {
+        font-size: 14px;
+      }
+
+      .bp-stub-lbl {
+        font-size: 6px;
+        letter-spacing: 2px;
+      }
+
+      /* details group */
+      .bp-right-details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        border-left: 1px solid rgba(13, 27, 62, 0.13);
+        padding-left: 16px;
+        flex-shrink: 0;
+      }
+
+      .bp-gate {
+        flex-direction: row;
+        gap: 6px;
+        align-items: center;
+        padding: 5px 14px;
+        border-radius: 20px;
+      }
+
+      .bp-gate-lbl {
+        font-size: 5.5px;
+      }
+
+      .bp-gate-val {
+        font-size: 12px;
+      }
+
+      .bp-tags {
+        flex-direction: row;
+        gap: 4px;
+        justify-content: flex-start;
+      }
+
+      .bp-tag {
+        font-size: 5.5px;
+      }
+
+      .bp-barcode {
+        height: 22px;
+      }
+
+      /* fields 2-col */
+      .bp-fields {
+        grid-template-columns: 1fr 1fr;
+        padding: 14px 18px 16px;
+        gap: 12px 8px;
+      }
+
+      .bp-route {
+        padding: 14px 18px 10px;
+      }
+
+      .bp-header {
+        padding: 16px 18px;
+      }
+
+      .bp-iata {
+        font-size: 26px;
+      }
+    }
+
+    /* ═══════════════════════════════
+   SCHEDULE
+═══════════════════════════════ */
+    #schedule {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #schedule::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(74, 144, 196, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 144, 196, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    #schedule .s-tag {
+      color: var(--blue-light);
+    }
+
+    #schedule .s-title {
+      color: var(--powder);
+    }
+
+    #schedule .s-title em {
+      color: var(--blue-light);
+    }
+
+    #schedule .s-divider::before,
+    #schedule .s-divider::after {
+      background: rgba(174, 214, 241, 0.15);
+    }
+
+    #schedule .s-divider-icon {
+      color: rgba(174, 214, 241, 0.4);
+    }
+
+    .sch-timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(74, 144, 196, 0.12);
+      border: 1px solid rgba(74, 144, 196, 0.12);
+    }
+
+    .sch-item {
+      background: var(--navy);
+      padding: 2.2rem 2.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sch-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--blue), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .sch-item:hover {
+      background: rgba(74, 144, 196, 0.07);
+    }
+
+    .sch-item:hover::before {
+      opacity: 1;
+    }
+
+    .sch-time {
+      font-family: 'Special Elite', monospace;
+      font-size: 8.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 8px;
+    }
+
+    .sch-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 300;
+      color: var(--powder);
+      margin-bottom: 6px;
+    }
+
+    .sch-desc {
+      font-size: 1rem;
+      color: rgba(174, 214, 241, 0.4);
+      line-height: 1.85;
+    }
+
+    /* ═══════════════════════════════
+   ENTOURAGE
+═══════════════════════════════ */
+    #entourage {
+      background: var(--off-white);
+    }
+
+    .ent-section {
+      margin-bottom: 3.5rem;
+    }
+
+    .ent-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .ent-sublabel {
+      font-family: 'Special Elite', monospace;
+      font-size: 8.5px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--blue);
+      text-align: center;
+      display: block;
+      margin-bottom: 1.8rem;
+    }
+
+    .ent-parents {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .ent-card {
+      background: #fff;
+      border: 1px solid rgba(74, 144, 196, 0.15);
+      padding: 2rem 1.8rem;
+      text-align: center;
+      position: relative;
+      transition: box-shadow 0.3s;
+    }
+
+    .ent-card:hover {
+      box-shadow: 0 8px 32px rgba(74, 144, 196, 0.1);
+    }
+
+    .ent-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--blue), var(--blue-light));
+    }
+
+    .ent-card-role {
+      font-family: 'Special Elite', monospace;
+      font-size: 7.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .ent-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.7;
+    }
+
+    .ent-names span {
+      display: block;
+    }
+
+    .ent-honor-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .ent-honor-card {
+      background: #fff;
+      border: 1px solid rgba(74, 144, 196, 0.15);
+      padding: 1.8rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ent-honor-card::after {
+      content: '✦';
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      font-size: 18px;
+      color: rgba(74, 144, 196, 0.08);
+    }
+
+    .ent-role {
+      font-family: 'Special Elite', monospace;
+      font-size: 7.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .ent-person {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--navy);
+    }
+
+    .ent-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .ent-col-head {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .ent-list {
+      list-style: none;
+    }
+
+    .ent-list li {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--navy-mid);
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(74, 144, 196, 0.1);
+      text-align: center;
+    }
+
+    .ent-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* ═══════════════════════════════
+   SPONSORS
+═══════════════════════════════ */
+    #sponsors {
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #sponsors::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(74, 144, 196, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(174, 214, 241, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .sponsors-table-wrap {
+      border: 1px solid rgba(74, 144, 196, 0.15);
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .principal-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .principal-table thead th {
+      font-family: 'Special Elite', monospace;
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      padding: 10px 24px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(74, 144, 196, 0.2);
+      background: rgba(74, 144, 196, 0.04);
+    }
+
+    .principal-table thead th:last-child {
+      text-align: right;
+    }
+
+    .principal-table tbody td {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      padding: 0.9rem 24px;
+      border-bottom: 1px solid rgba(74, 144, 196, 0.08);
+    }
+
+    .principal-table tbody td:last-child {
+      text-align: right;
+    }
+
+    .principal-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .principal-table tbody tr:hover td {
+      background: rgba(74, 144, 196, 0.04);
+    }
+
+    .sec-sponsors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(74, 144, 196, 0.12);
+      border: 1px solid rgba(74, 144, 196, 0.12);
+    }
+
+    .sec-sponsor {
+      background: #fff;
+      padding: 1.8rem 2rem;
+      transition: background 0.25s;
+    }
+
+    .sec-sponsor:hover {
+      background: var(--off-white);
+    }
+
+    .sec-type {
+      font-family: 'Special Elite', monospace;
+      font-size: 7.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .sec-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════
+   COLOR MOTIF
+═══════════════════════════════ */
+    #color-motif {
+      background: linear-gradient(160deg, var(--navy) 0%, #162447 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #color-motif::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(174, 214, 241, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    #color-motif .s-tag {
+      color: var(--blue-light);
+    }
+
+    #color-motif .s-title {
+      color: var(--powder);
+    }
+
+    #color-motif .s-title em {
+      color: var(--blue-light);
+    }
+
+    #color-motif .s-divider::before,
+    #color-motif .s-divider::after {
+      background: rgba(174, 214, 241, 0.15);
+    }
+
+    #color-motif .s-divider-icon {
+      color: rgba(174, 214, 241, 0.35);
+    }
+
+    .motif-grid {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 1rem 0 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .motif-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      width: 140px;
+    }
+
+    .swatch-circle {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      border: 3px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .swatch-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--powder);
+      text-align: center;
+    }
+
+    .dress-guide {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(174, 214, 241, 0.15);
+      padding: 2.2rem 2.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dress-guide-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--powder);
+      margin-bottom: 1rem;
+    }
+
+    .dress-guide p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: rgba(174, 214, 241, 0.6);
+    }
+
+    .dress-guide hr {
+      border: none;
+      border-top: 1px solid rgba(174, 214, 241, 0.1);
+      margin: 1.2rem 0;
+    }
+
+    .dress-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      margin: 4px;
+      border: 1px solid rgba(174, 214, 241, 0.3);
+      font-family: 'Special Elite', monospace;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue-light);
+    }
+
+    /* ═══════════════════════════════
+   NOTES
+═══════════════════════════════ */
+    #notes {
+      background: var(--off-white);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .note-card {
+      background: #fff;
+      border: 1px solid rgba(74, 144, 196, 0.12);
+      padding: 2.2rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .note-card:hover {
+      box-shadow: 0 10px 36px rgba(74, 144, 196, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .note-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--navy), var(--blue));
+    }
+
+    .note-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .note-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 0.7rem;
+    }
+
+    .note-text {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+    }
+
+    /* ═══════════════════════════════
+   GALLERY — INFINITE STRIP
+═══════════════════════════════ */
+    #gallery {
+      background: var(--navy);
+      padding: 7rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #gallery::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(74, 144, 196, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 144, 196, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    #gallery .s-head {
+      padding: 0 4%;
+    }
+
+    #gallery .s-tag {
+      color: var(--blue-light);
+    }
+
+    #gallery .s-title {
+      color: var(--powder);
+    }
+
+    #gallery .s-title em {
+      color: var(--blue-light);
+    }
+
+    #gallery .s-divider::before,
+    #gallery .s-divider::after {
+      background: rgba(174, 214, 241, 0.15);
+    }
+
+    #gallery .s-divider-icon {
+      color: rgba(174, 214, 241, 0.35);
+    }
+
+    /* strip wrapper — bleeds edge to edge */
+    .gal-strip-outer {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* edge fade masks */
+    .gal-strip-outer::before,
+    .gal-strip-outer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 10;
+      width: 140px;
+      pointer-events: none;
+    }
+
+    .gal-strip-outer::before {
+      left: 0;
+      background: linear-gradient(to right, var(--navy) 0%, transparent 100%);
+    }
+
+    .gal-strip-outer::after {
+      right: 0;
+      background: linear-gradient(to left, var(--navy) 0%, transparent 100%);
+    }
+
+    /* single row strip */
+    .gal-strip-row {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      padding: 10px 0;
+      will-change: transform;
+      align-items: stretch;
+    }
+
+    .gal-strip-row.row-1 {
+      animation: stripLeft 36s linear infinite;
+    }
+
+    @keyframes stripLeft {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* pause on hover */
+    .gal-strip-outer:hover .gal-strip-row {
+      animation-play-state: paused;
+    }
+
+    /* each photo frame — passport / film negative style */
+    .gal-frame {
+      flex-shrink: 0;
+      position: relative;
+      background: #0a1220;
+      border: 1px solid rgba(74, 144, 196, 0.15);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s;
+      overflow: hidden;
+      height: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gal-frame:hover {
+      transform: translateY(-8px) scale(1.04) rotate(0deg) !important;
+      box-shadow: 0 20px 50px rgba(13, 27, 62, 0.6), 0 0 0 1px rgba(174, 214, 241, 0.3);
+      z-index: 5;
+    }
+
+    /* alternating slight rotations for organic feel */
+    .gal-frame:nth-child(odd) {
+      transform: rotate(-1.2deg);
+    }
+
+    .gal-frame:nth-child(even) {
+      transform: rotate(0.8deg);
+    }
+
+    .gal-frame:nth-child(3n) {
+      transform: rotate(-0.4deg);
+    }
+
+    .gal-frame:nth-child(4n) {
+      transform: rotate(1.6deg);
+    }
+
+    /* film strip perforations on top & bottom */
+    .gal-frame::before,
+    .gal-frame::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 18px;
+      z-index: 3;
+      background:
+        repeating-linear-gradient(90deg,
+          transparent 0px, transparent 6px,
+          rgba(13, 27, 62, 0.9) 6px, rgba(13, 27, 62, 0.9) 8px,
+          transparent 8px, transparent 18px,
+          rgba(174, 214, 241, 0.06) 18px, rgba(174, 214, 241, 0.06) 26px,
+          transparent 26px);
+      pointer-events: none;
+    }
+
+    .gal-frame::before {
+      top: 0;
+      border-bottom: 1px solid rgba(174, 214, 241, 0.08);
+    }
+
+    .gal-frame::after {
+      bottom: 0;
+      border-top: 1px solid rgba(174, 214, 241, 0.08);
+    }
+
+    /* the image / placeholder inside */
+    .gal-img-wrap {
+      margin: 18px 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.03);
+      flex: 1;
+      min-height: 0;
+    }
+
+    .gal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: saturate(0.85) contrast(1.05);
+      transition: filter 0.4s;
+    }
+
+    .gal-frame:hover .gal-img-wrap img {
+      filter: saturate(1.1) contrast(1.05);
+    }
+
+    /* placeholder when no real photo */
+    .gal-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(13, 27, 62, 0.6) 0%, rgba(22, 36, 71, 0.8) 100%);
+    }
+
+    .gal-placeholder-icon {
+      opacity: 0.22;
+      transition: opacity 0.3s;
+    }
+
+    .gal-frame:hover .gal-placeholder-icon {
+      opacity: 0.55;
+    }
+
+    .gal-placeholder-text {
+      font-family: 'Special Elite', monospace;
+      font-size: 7px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(174, 214, 241, 0.25);
+      transition: color 0.3s;
+    }
+
+    .gal-frame:hover .gal-placeholder-text {
+      color: rgba(174, 214, 241, 0.6);
+    }
+
+    /* caption strip at bottom of each frame */
+    .gal-frame-cap {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      font-style: italic;
+      color: rgba(174, 214, 241, 0.25);
+      letter-spacing: 1.5px;
+      z-index: 4;
+      padding: 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.3s;
+    }
+
+    .gal-frame:hover .gal-frame-cap {
+      color: rgba(174, 214, 241, 0.6);
+    }
+
+    /* size variants — width only; height is uniform via flex */
+    .gal-frame.sz-sq {
+      width: 220px;
+    }
+
+    .gal-frame.sz-tall {
+      width: 180px;
+    }
+
+    .gal-frame.sz-wide {
+      width: 340px;
+    }
+
+    /* frame counter badge — like a photo roll number */
+    .gal-frame-num {
+      position: absolute;
+      top: 22px;
+      right: 8px;
+      z-index: 4;
+      font-family: 'Special Elite', monospace;
+      font-size: 7px;
+      letter-spacing: 1px;
+      color: rgba(174, 214, 241, 0.2);
+    }
+
+    /* floating scan line */
+    .gal-strip-outer .scan-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 20;
+      background: linear-gradient(to right, transparent, rgba(174, 214, 241, 0.15), rgba(91, 163, 217, 0.3), rgba(174, 214, 241, 0.15), transparent);
+      animation: scanDown 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanDown {
+      0% {
+        top: -2px;
+        opacity: 0;
+      }
+
+      5% {
+        opacity: 1;
+      }
+
+      95% {
+        opacity: 1;
+      }
+
+      100% {
+        top: 100%;
+        opacity: 0;
+      }
+    }
+
+    .gal-footer {
+      text-align: center;
+      padding: 2.5rem 4% 0;
+    }
+
+    .gal-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(174, 214, 241, 0.3);
+      letter-spacing: 2px;
+    }
+
+    .gal-hint {
+      font-family: 'Special Elite', monospace;
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(74, 144, 196, 0.3);
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* ═══════════════════════════════
+   HASHTAG BAND
+═══════════════════════════════ */
+    #hashtag {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--navy-light) 100%);
+      padding: 4rem 4%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hashtag::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .ht-label {
+      font-family: 'Special Elite', monospace;
+      font-size: 8.5px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .ht-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-style: italic;
+      color: #fff;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .ht-note {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 1px;
+    }
+
+    /* ═══════════════════════════════
+   FAQs
+═══════════════════════════════ */
+    #faqs {
+      background: #fff;
+    }
+
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(74, 144, 196, 0.12);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 0;
+      cursor: pointer;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--navy);
+      gap: 1rem;
+      user-select: none;
+      transition: color 0.25s;
+    }
+
+    .faq-q:hover {
+      color: var(--blue);
+    }
+
+    .faq-icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border: 1px solid rgba(74, 144, 196, 0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: 1rem;
+      font-style: normal;
+      transition: transform 0.3s, background 0.3s, border-color 0.3s;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .faq-a {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      line-height: 1.95;
+      color: var(--text-mid);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-bottom: 1.4rem;
+    }
+
+    /* ═══════════════════════════════
+   RSVP
+═══════════════════════════════ */
+    #rsvp {
+      background: linear-gradient(160deg, #0D1B3E 0%, #162447 55%, #1A3060 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #rsvp::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(74, 144, 196, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 144, 196, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    .rsvp-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    #rsvp .s-tag {
+      color: var(--blue-light);
+    }
+
+    #rsvp .s-title {
+      color: var(--powder);
+    }
+
+    #rsvp .s-title em {
+      color: var(--blue-light);
+    }
+
+    #rsvp .s-divider::before,
+    #rsvp .s-divider::after {
+      background: rgba(174, 214, 241, 0.15);
+    }
+
+    #rsvp .s-divider-icon {
+      color: rgba(174, 214, 241, 0.35);
+    }
+
+    .rsvp-ticket {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(174, 214, 241, 0.18);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rsvp-ticket::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--blue), var(--blue-light), var(--blue));
+    }
+
+    .rsvp-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 1.2rem;
+    }
+
+    .rsvp-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--powder);
+      margin-bottom: 1rem;
+    }
+
+    .rsvp-body {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: rgba(174, 214, 241, 0.55);
+      margin-bottom: 1.5rem;
+    }
+
+    .rsvp-deadline {
+      font-family: 'Special Elite', monospace;
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      display: block;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(74, 144, 196, 0.2);
+      padding: 8px 18px;
+      display: inline-block;
+    }
+
+    .rsvp-btn {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-family: 'Special Elite', monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 16px 44px;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 1px solid var(--blue);
+    }
+
+    .rsvp-btn:hover {
+      background: transparent;
+      color: var(--blue-light);
+      border-color: var(--blue-light);
+    }
+
+    .rsvp-hint {
+      font-size: 0.9rem;
+      color: rgba(174, 214, 241, 0.3);
+      margin-top: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .rsvp-hint a {
+      color: var(--blue-mid);
+    }
+
+    /* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 5rem 4% 3rem;
+      border-top: 1px solid rgba(74, 144, 196, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(ellipse at center bottom, rgba(74, 144, 196, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .footer-passport-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px double rgba(174, 214, 241, 0.25);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-passport-stamp::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(174, 214, 241, 0.15);
+    }
+
+    .footer-stamp-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-style: italic;
+      color: rgba(174, 214, 241, 0.6);
+    }
+
+    .footer-couple {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--powder);
+      letter-spacing: 3px;
+      display: block;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-date {
+      font-family: 'Special Elite', monospace;
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: block;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-rule {
+      width: 80px;
+      height: 1px;
+      background: rgba(74, 144, 196, 0.2);
+      margin: 0 auto 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-note {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: rgba(174, 214, 241, 0.3);
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ═══════════════════════════════
+   MUSIC PLAYER
+═══════════════════════════════ */
+    #music-player {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 8000;
+      background: rgba(13, 27, 62, 0.96);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(74, 144, 196, 0.2);
+      border-radius: 3px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #music-label {
+      font-family: 'Special Elite', monospace;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    #music-toggle {
+      background: var(--blue);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+
+    #music-toggle:hover {
+      background: var(--navy-light);
+    }
+
+    #music-toggle svg {
+      width: 14px;
+      height: 14px;
+      fill: rgba(255, 255, 255, 0.9);
+    }
+
+    #music-toggle.playing {
+      background: rgba(74, 144, 196, 0.4);
+    }
+
+    /* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+    @media(max-width:700px) {
+      section {
+        padding: 4.5rem 5%;
+      }
+
+      .sch-timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .ent-parents {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+      }
+
+      .ent-honor-pair {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+      }
+
+      .ent-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gal-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gal-cell.tall {
+        grid-row: span 1;
+        aspect-ratio: 1;
+      }
+
+      .gal-cell.wide {
+        grid-column: span 2;
+        aspect-ratio: 2/1;
+      }
+
+      .sec-sponsors-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .boarding-pass {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        border-radius: 12px;
+      }
+
+      .bp-tear {
+        display: none;
+      }
+
+      .bp-right {
+        border-top: 1px dashed rgba(74, 144, 196, 0.25);
+        padding: 20px;
+      }
+
+      .bp-right::before {
+        display: none;
+      }
+
+      .bp-fields {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ent-parents {
+        gap: 1rem;
+      }
+
+      .motif-grid {
+        gap: 1.2rem;
+      }
+
+      .motif-swatch {
+        width: 90px;
+      }
+
+      .swatch-circle {
+        width: 60px;
+        height: 60px;
+      }
+
+      .rsvp-ticket {
+        padding: 2rem 1.2rem;
+      }
+    }
+
+    /* ═══════════════════════════════
+   COUNTDOWN SECTION
+═══════════════════════════════ */
+    #countdown-section {
+      background: var(--off-white);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* subtle diagonal stripe watermark */
+    #countdown-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(-45deg,
+          transparent,
+          transparent 28px,
+          rgba(74, 144, 196, 0.04) 28px,
+          rgba(74, 144, 196, 0.04) 29px);
+      pointer-events: none;
+    }
+
+    /* faint decorative "R&R" watermark */
+    #countdown-section::after {
+      content: 'R & R';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(120px, 22vw, 220px);
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(74, 144, 196, 0.055);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -4px;
+      line-height: 1;
+    }
+
+    #countdown-section .s-tag {
+      color: var(--blue-mid);
+    }
+
+    #countdown-section .s-title {
+      color: var(--navy);
+    }
+
+    #countdown-section .s-title em {
+      color: var(--blue);
+    }
+
+    #countdown-section .s-divider::before,
+    #countdown-section .s-divider::after {
+      background: rgba(74, 144, 196, 0.2);
+    }
+
+    #countdown-section .s-divider-icon {
+      color: var(--blue-mid);
+    }
+
+    .cd-section-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* four cells in a row separated only by thin vertical rules */
+    .cd-section-ticker {
+      display: flex;
+      width: 100%;
+      max-width: 600px;
+      gap: 0;
+      position: relative;
+    }
+
+    .cd-section-cell {
+      flex: 1;
+      padding: 2.2rem 1rem;
+      text-align: center;
+      position: relative;
+      min-width: 0;
+    }
+
+    /* right border as thin rule, last cell has none */
+    .cd-section-cell:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(74, 144, 196, 0.3), transparent);
+    }
+
+    /* top accent bar per cell */
+    .cd-section-cell::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--blue-mid), transparent);
+    }
+
+    .cd-section-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 8vw, 5.5rem);
+      font-weight: 300;
+      color: var(--navy);
+      display: block;
+      line-height: 1;
+      letter-spacing: clamp(0px, 1vw, 3px);
+    }
+
+    .cd-section-lbl {
+      font-family: 'Special Elite', monospace;
+      font-size: 6.5px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: block;
+      margin-top: 10px;
+    }
+
+    /* full-width horizontal rule with centered flight icon */
+    .cd-rule-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .cd-rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(74, 144, 196, 0.3));
+    }
+
+    .cd-rule.right {
+      background: linear-gradient(to left, transparent, rgba(74, 144, 196, 0.3));
+    }
+
+    .cd-rule-icon {
+      font-size: 15px;
+      color: var(--blue-mid);
+      opacity: 0.6;
+    }
+
+    .cd-section-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-style: italic;
+      color: var(--text-mid);
+      letter-spacing: 1px;
+      line-height: 1.7;
+    }
+
+    .cd-section-date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      border-top: 1px solid rgba(74, 144, 196, 0.2);
+      border-bottom: 1px solid rgba(74, 144, 196, 0.2);
+      padding: 10px 28px;
+    }
+
+    .cd-badge-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .cd-badge-lbl {
+      font-family: 'Special Elite', monospace;
+      font-size: 5.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .cd-badge-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      color: var(--navy);
+      font-style: italic;
+    }
+
+    .cd-badge-sep {
+      width: 1px;
+      height: 28px;
+      background: rgba(74, 144, 196, 0.2);
+    }
+
+    @media(max-width:600px) {
+      .cd-section-cell {
+        padding: 1.6rem 0.5rem;
+      }
+
+      .cd-section-lbl {
+        letter-spacing: 2px;
+      }
+    }
+
+    /* ═══════════════════════════════
+   SEAT FINDER SECTION
+═══════════════════════════════ */
+    #seat-finder {
+      background: linear-gradient(160deg, var(--powder-soft) 0%, var(--powder) 55%, #c8dff0 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* subtle dot pattern */
+    #seat-finder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(13, 27, 62, 0.06) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+    }
+
+    #seat-finder .s-tag {
+      color: var(--blue-mid);
+    }
+
+    #seat-finder .s-title {
+      color: var(--navy);
+    }
+
+    #seat-finder .s-title em {
+      color: var(--blue);
+    }
+
+    #seat-finder .s-divider::before,
+    #seat-finder .s-divider::after {
+      background: rgba(74, 144, 196, 0.25);
+    }
+
+    #seat-finder .s-divider-icon {
+      color: var(--blue-mid);
+    }
+
+    .sf-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── open-sky layout: QR floats left, text + button right ── */
+    .sf-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      width: 100%;
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(13, 27, 62, 0.1);
+      border-radius: 4px;
+      padding: 3rem 3.5rem;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 20px 60px rgba(13, 27, 62, 0.1), 0 4px 16px rgba(13, 27, 62, 0.06);
+    }
+
+    /* top accent line */
+    .sf-layout::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--blue), var(--blue-light), var(--blue));
+    }
+
+    /* ghosted ✈ watermark */
+    .sf-layout::after {
+      content: '✈';
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      font-size: 160px;
+      color: rgba(13, 27, 62, 0.04);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    /* QR side */
+    .sf-qr-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sf-qr-outer {
+      position: relative;
+      padding: 12px;
+      background: var(--off-white);
+      border: 1px solid rgba(13, 27, 62, 0.12);
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(13, 27, 62, 0.08);
+    }
+
+    /* corner brackets */
+    .sf-qr-outer::before {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 14px;
+      height: 14px;
+      border-top: 1.5px solid var(--navy-light);
+      border-left: 1.5px solid var(--navy-light);
+    }
+
+    .sf-qr-outer::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 14px;
+      height: 14px;
+      border-bottom: 1.5px solid var(--navy-light);
+      border-right: 1.5px solid var(--navy-light);
+    }
+
+    .sf-qr-img {
+      display: block;
+      width: 168px;
+      height: 168px;
+      border-radius: 3px;
+    }
+
+    .sf-qr-caption {
+      font-family: 'Special Elite', monospace;
+      font-size: 6px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    /* text side */
+    .sf-text-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.4rem;
+      text-align: left;
+    }
+
+    .sf-eyebrow {
+      font-family: 'Special Elite', monospace;
+      font-size: 7px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .sf-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .sf-body {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+    }
+
+    /* dashed separator */
+    .sf-sep {
+      width: 100%;
+      border: none;
+      border-top: 1px dashed rgba(74, 144, 196, 0.3);
+    }
+
+    .sf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Special Elite', monospace;
+      font-size: 8.5px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      padding: 14px 32px;
+      border-radius: 3px;
+      transition: background 0.25s, color 0.25s, transform 0.2s;
+    }
+
+    .sf-btn:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .sf-hint {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--text-soft);
+    }
+
+    @media(max-width:640px) {
+      .sf-layout {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .sf-qr-side {
+        align-items: center;
+      }
+
+      .sf-text-side {
+        align-items: center;
+        text-align: center;
+      }
+
+      .sf-qr-img {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PASSPORT INTRO OVERLAY -->
+  <div id="passport-overlay">
+    <div class="passport-book-wrap" id="passportWrap">
+      <!-- Interior Data Page -->
+      <div class="passport-page">
+        <div class="page-security-bg"></div>
+        <div class="page-watermark">R&R</div>
+        <div class="passport-data-page">
+          <div class="dp-header">
+            <span class="dp-country">Republic of Love &nbsp;·&nbsp; PHL</span>
+            <span class="dp-type-badge">TYPE P</span>
+          </div>
+          <div class="dp-photo-row">
+            <div class="dp-photo-frame">💍</div>
+            <div class="dp-info">
+              <div class="dp-field">
+                <span class="dp-lbl">Surname / Apellido</span>
+                <span class="dp-val names">Escondo &amp; Bautista</span>
+              </div>
+              <div class="dp-field">
+                <span class="dp-lbl">Given Names</span>
+                <span class="dp-val names">Rossana &amp; Rikard</span>
+              </div>
+              <div class="dp-field">
+                <span class="dp-lbl">Date of Union</span>
+                <span class="dp-val">04 JUL 2026</span>
+              </div>
+              <div class="dp-field">
+                <span class="dp-lbl">Place of Issue</span>
+                <span class="dp-val">Philippines</span>
+              </div>
+            </div>
+          </div>
+          <div class="dp-mrz">
+            PPHLESCONDOBAUTISTA&lt;&lt;ROSSANA&lt;&lt;&lt;RIKARD&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+            04072026&lt;7PHL9507042&lt;8FOREVER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;1
+          </div>
+        </div>
+      </div>
+
+      <!-- Passport Cover -->
+      <div class="passport-cover" id="passportCover">
+        <div class="cover-texture"></div>
+        <div class="cover-spine"></div>
+        <div class="cover-inner-border"></div>
+        <div class="cover-shimmer"></div>
+
+        <div class="cover-top">
+          <div class="cover-republic">Republic of the Philippines</div>
+          <div class="cover-title-big">Passport to Forever</div>
+        </div>
+
+        <div class="cover-emblem">
+          <span class="emblem-inner">R&amp;R</span>
+        </div>
+
+        <div class="cover-bottom">
+          <div class="cover-name-display">Rossana &amp; Rikard</div>
+          <div class="cover-passport-word">Wedding Invitation</div>
+        </div>
+
+        <div class="cover-stamp-seal">
+          <div class="seal-text">Issued<br>04·07·2026<br>✦ PHL ✦</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay-text">
+      <span class="overlay-tagline">Your boarding pass to</span>
+      <span class="overlay-heading">A Lifelong Journey Together</span>
+    </div>
+
+    <div id="enter-btn-wrap">
+      <button class="enter-btn" onclick="openPassport()">Open Passport &nbsp;✈</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-brand">R <span>&</span> R</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#countdown-section" onclick="closeNav()">Countdown</a></li>
+      <li><a href="#seat-finder" onclick="closeNav()">Seats</a></li>
+      <li><a href="#schedule" onclick="closeNav()">Schedule</a></li>
+      <li><a href="#entourage" onclick="closeNav()">Entourage</a></li>
+      <li><a href="#venue" onclick="closeNav()">Venue</a></li>
+      <li><a href="#notes" onclick="closeNav()">Notes</a></li>
+      <li><a href="#faqs" onclick="closeNav()">FAQs</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="#rsvp" class="nav-rsvp">RSVP</a>
+      <button class="hamburger" id="hamburgerBtn" onclick="toggleNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-stars" id="heroStars"></div>
+    <div class="hero-grid-lines"></div>
+
+    <div class="hero-stamp-deco">
+      <div class="hero-stamp-inner">Certified<br>Forever<br>✦ 2026 ✦</div>
+    </div>
+
+    <div class="hero-plane">✈</div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">You are cordially invited to celebrate</p>
+      <div class="hero-names">
+        <span class="hero-name-line">Rossana</span>
+        <span class="hero-ampersand">&amp;</span>
+        <span class="hero-name-line">Rikard</span>
+      </div>
+
+      <div class="hero-passport-strip">
+        <div class="hps-cell">
+          <span class="hps-lbl">Flight Date</span>
+          <span class="hps-val">20 Dec 2026</span>
+        </div>
+        <div class="hps-cell">
+          <span class="hps-lbl">Boarding Time</span>
+          <span class="hps-val">3:00 PM</span>
+        </div>
+        <div class="hps-cell">
+          <span class="hps-lbl">Destination</span>
+          <span class="hps-val">Forever</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="scroll-cue">
+      <span class="scroll-cue-text">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <svg class="hero-arc" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,60 Q720,0 1440,60 L1440,60 L0,60 Z" fill="#f4f8fb" opacity="0" />
+    </svg>
+  </section>
+
+
+  <!-- COUNTDOWN -->
+  <section id="countdown-section">
+    <div class="s-wrap cd-section-wrap">
+      <div class="s-head" style="margin-bottom:0;">
+        <span class="s-tag reveal">Departure In</span>
+        <h2 class="s-title reveal d1">The <em>Countdown</em></h2>
+        <div class="s-divider reveal d2"><span class="s-divider-icon">✦</span></div>
+      </div>
+
+      <div class="cd-section-ticker reveal d1">
+        <div class="cd-section-cell">
+          <span class="cd-section-num" id="cds-d">--</span>
+          <span class="cd-section-lbl">Days</span>
+        </div>
+        <div class="cd-section-cell">
+          <span class="cd-section-num" id="cds-h">--</span>
+          <span class="cd-section-lbl">Hours</span>
+        </div>
+        <div class="cd-section-cell">
+          <span class="cd-section-num" id="cds-m">--</span>
+          <span class="cd-section-lbl">Mins</span>
+        </div>
+        <div class="cd-section-cell">
+          <span class="cd-section-num" id="cds-s">--</span>
+          <span class="cd-section-lbl">Secs</span>
+        </div>
+      </div>
+
+      <div class="cd-rule-wrap reveal d2">
+        <div class="cd-rule"></div>
+        <span class="cd-rule-icon">✈</span>
+        <div class="cd-rule right"></div>
+      </div>
+
+      <p class="cd-section-tagline reveal d2">Until we say &ldquo;I do&rdquo;</p>
+
+      <div class="cd-section-date-badge reveal d3">
+        <div class="cd-badge-item">
+          <span class="cd-badge-lbl">Date</span>
+          <span class="cd-badge-val">20 Dec 2026</span>
+        </div>
+        <div class="cd-badge-sep"></div>
+        <div class="cd-badge-item">
+          <span class="cd-badge-lbl">Boarding</span>
+          <span class="cd-badge-val">3:00 PM</span>
+        </div>
+        <div class="cd-badge-sep"></div>
+        <div class="cd-badge-item">
+          <span class="cd-badge-lbl">Destination</span>
+          <span class="cd-badge-val">Forever</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-tag reveal">Flight Itinerary</span>
+        <h2 class="s-title reveal d1">Day <em>Schedule</em></h2>
+        <div class="s-divider reveal d2"><span class="s-divider-icon">✦</span></div>
+      </div>
+      <div class="sch-timeline">
+        <div class="sch-item reveal">
+          <p class="sch-time">3:00 PM · Gate Opens</p>
+          <p class="sch-name">Guest Arrival</p>
+          <p class="sch-desc">Doors open — ushers will guide you to your seats. We recommend arriving 30 minutes early.
+          </p>
+        </div>
+        <div class="sch-item reveal d1">
+          <p class="sch-time">3:30 PM · Departure</p>
+          <p class="sch-name">Wedding Ceremony</p>
+          <p class="sch-desc">Our Lady of the Most Holy Rosary Parish Church. Please keep phones away during the
+            ceremony.</p>
+        </div>
+        <div class="sch-item reveal">
+          <p class="sch-time">4:30 PM · Layover</p>
+          <p class="sch-name">Cocktail Hour</p>
+          <p class="sch-desc">Light refreshments and drinks while we capture photos. Mingle and enjoy the festivities!
+          </p>
+        </div>
+        <div class="sch-item reveal d1">
+          <p class="sch-time">6:00 PM · Arrival</p>
+          <p class="sch-name">Reception Dinner</p>
+          <p class="sch-desc">A curated sit-down dinner with music, laughter, and heartfelt toasts.</p>
+        </div>
+        <div class="sch-item reveal">
+          <p class="sch-time">8:00 PM · Connecting</p>
+          <p class="sch-name">First Dance &amp; Toasts</p>
+          <p class="sch-desc">Our first dance together as husband and wife, followed by speeches from loved ones.</p>
+        </div>
+        <div class="sch-item reveal d1">
+          <p class="sch-time">9:00 PM · Final Leg</p>
+          <p class="sch-name">Dancing All Night</p>
+          <p class="sch-desc">Live music fills the dance floor. Dance until midnight — no sitting allowed!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTOURAGE -->
+  <section id="entourage">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-tag reveal">Our Crew</span>
+        <h2 class="s-title reveal d1">The <em>Entourage</em></h2>
+        <div class="s-divider reveal d2"><span class="s-divider-icon">✦</span></div>
+      </div>
+
+      <div class="ent-section">
+        <span class="ent-sublabel">Parents of the Bride &amp; Groom</span>
+        <div class="ent-parents reveal">
+          <div class="ent-card">
+            <span class="ent-card-role">Parents of the Bride</span>
+            <p class="ent-names">
+              <span>Esmeralda Decano Balubar</span>
+              <span>&amp;</span>
+              <span>Geronimo Balubar</span>
+            </p>
+          </div>
+          <div class="ent-card">
+            <span class="ent-card-role">Parents of the Groom</span>
+            <p class="ent-names">
+              <span>To follow</span>
+              <span>&amp;</span>
+              <span>To follow</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ent-section">
+        <span class="ent-sublabel">Best Man &amp; Maid of Honor</span>
+        <div class="ent-honor-pair reveal">
+          <div class="ent-honor-card">
+            <span class="ent-role">Maid of Honor</span>
+            <p class="ent-person">To follow</p>
+          </div>
+          <div class="ent-honor-card">
+            <span class="ent-role">Best Man</span>
+            <p class="ent-person">To follow</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ent-section">
+        <span class="ent-sublabel">Bridesmaids &amp; Groomsmen</span>
+        <div class="ent-cols reveal">
+          <div>
+            <p class="ent-col-head">Bridesmaids</p>
+            <ul class="ent-list">
+              <li>...</li>
+              <li>...</li>
+              <li>...</li>
+              <li>...</li>
+              <li>...</li>
+            </ul>
+          </div>
+          <div>
+            <p class="ent-col-head">Groomsmen</p>
+            <ul class="ent-list">
+              <li>...</li>
+              <li>...</li>
+              <li>...</li>
+              <li>...</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section id="sponsors">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-tag reveal">With Love &amp; Support</span>
+        <h2 class="s-title reveal d1">Our <em>Sponsors</em></h2>
+        <div class="s-divider reveal d2"><span class="s-divider-icon">✦</span></div>
+      </div>
+
+      <div style="text-align:center;margin-bottom:1.2rem;">
+        <span class="s-tag" style="font-size:8px;">Principal Sponsors</span>
+      </div>
+      <div class="sponsors-table-wrap reveal">
+        <table class="principal-table">
+          <thead>
+            <tr>
+              <th>Husband</th>
+              <th>Wife</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>...</td>
+              <td>...</td>
+            </tr>
+            <tr>
+              <td>...</td>
+              <td>...</td>
+            </tr>
+            <tr>
+              <td>...</td>
+              <td>...</td>
+            </tr>
+            <tr>
+              <td>...</td>
+              <td>...</td>
+            </tr>
+            <tr>
+              <td>...</td>
+              <td>...</td>
+            </tr>
+            <tr>
+              <td>...</td>
+              <td>...</td>
+            </tr>
+            <tr>
+              <td>...</td>
+              <td>...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="text-align:center;margin:2.5rem 0 1.2rem;">
+        <span class="s-tag" style="font-size:8px;">Secondary Sponsors</span>
+      </div>
+      <div class="sec-sponsors-grid reveal">
+        <div class="sec-sponsor">
+          <span class="sec-type">Candle Sponsors</span>
+          <p class="sec-names">...s<br>...</p>
+        </div>
+        <div class="sec-sponsor">
+          <span class="sec-type">Veil Sponsors</span>
+          <p class="sec-names">...<br>...</p>
+        </div>
+        <div class="sec-sponsor">
+          <span class="sec-type">Cord Sponsors</span>
+          <p class="sec-names">...<br>...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR MOTIF -->
+  <section id="color-motif">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-tag reveal">Dress Code</span>
+        <h2 class="s-title reveal d1">Color <em>Motif</em></h2>
+        <div class="s-divider reveal d2"><span class="s-divider-icon">✦</span></div>
+      </div>
+      <div class="motif-grid reveal">
+        <div class="motif-swatch">
+          <div class="swatch-circle" style="background:#0D1B3E;"></div>
+          <span class="swatch-name">Navy Blue</span>
+        </div>
+        <div class="motif-swatch">
+          <div class="swatch-circle" style="background:#4A90C4;"></div>
+          <span class="swatch-name">Light Blue</span>
+        </div>
+        <div class="motif-swatch">
+          <div class="swatch-circle" style="background:#D6EAF8;"></div>
+          <span class="swatch-name">Powder Blue</span>
+        </div>
+        <div class="motif-swatch">
+          <div class="swatch-circle" style="background:#AED6F1;"></div>
+          <span class="swatch-name">Sky Blue</span>
+        </div>
+      </div>
+      <div class="dress-guide reveal d1">
+        <p class="dress-guide-title">Attire Guidelines</p>
+        <p>We invite you to dress in our color palette — navy, light blue, and powder blue tones. Please avoid wearing
+          white, ivory, or cream which are reserved for the bride.</p>
+        <hr>
+        <div>
+          <span class="dress-badge">Semi Formal Attire</span>
+          <span class="dress-badge">Navy Blue</span>
+          <span class="dress-badge">Light Blue</span>
+          <span class="dress-badge">Powder Blue</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <section id="notes">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-tag reveal">Pre-Flight Briefing</span>
+        <h2 class="s-title reveal d1">Notes &amp; <em>Reminders</em></h2>
+        <div class="s-divider reveal d2"><span class="s-divider-icon">✦</span></div>
+      </div>
+      <div class="notes-grid">
+        <div class="note-card reveal">
+          <span class="note-icon">🎁</span>
+          <p class="note-title">Gift Guide</p>
+          <p class="note-text">Your presence is truly our greatest gift. If you wish to give, we have a registry and
+            welcome monetary gifts via e-wallet or bank. Details available at the reception.</p>
+        </div>
+        <div class="note-card reveal d1">
+          <span class="note-icon">📵</span>
+          <p class="note-title">Unplugged Ceremony</p>
+          <p class="note-text">We kindly ask that phones and cameras be put away during the ceremony. Our professional
+            team will capture every moment — please be fully present with us!</p>
+        </div>
+        <div class="note-card reveal d2">
+          <span class="note-icon">👗</span>
+          <p class="note-title">Dress &amp; Privacy</p>
+          <p class="note-text">Please follow our color motif and dress in semi formal wear. Avoid wearing white, cream, or ivory as
+            these are reserved for the bride. Your cooperation is greatly appreciated.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY — INFINITE FILM STRIP -->
+  <section id="gallery">
+    <div class="s-head reveal" style="max-width:980px;margin:0 auto 3.5rem;padding:0 4%;">
+      <span class="s-tag">Captured Moments</span>
+      <h2 class="s-title">Our <em>Gallery</em></h2>
+      <div class="s-divider"><span class="s-divider-icon">✦</span></div>
+    </div>
+
+    <!-- ROW 1 — scrolls left -->
+    <div class="gal-strip-outer">
+      <div class="scan-line"></div>
+      <div class="gal-strip-row row-1" id="stripRow1">
+
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">001</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder">
+              <svg class="gal-placeholder-icon" width="32" height="32" fill="none" stroke="var(--blue-light)"
+                stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span class="gal-placeholder-text">Add Photo</span>
+            </div>
+          </div>
+          <span class="gal-frame-cap">Our Story</span>
+        </div>
+
+        <div class="gal-frame sz-tall">
+          <span class="gal-frame-num">002</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder">
+              <svg class="gal-placeholder-icon" width="32" height="32" fill="none" stroke="var(--blue-light)"
+                stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span class="gal-placeholder-text">Add Photo</span>
+            </div>
+          </div>
+          <span class="gal-frame-cap">Portrait</span>
+        </div>
+
+        <div class="gal-frame sz-wide">
+          <span class="gal-frame-num">003</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder">
+              <svg class="gal-placeholder-icon" width="32" height="32" fill="none" stroke="var(--blue-light)"
+                stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span class="gal-placeholder-text">Add Wide Photo</span>
+            </div>
+          </div>
+          <span class="gal-frame-cap">Engagement</span>
+        </div>
+
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">004</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder">
+              <svg class="gal-placeholder-icon" width="32" height="32" fill="none" stroke="var(--blue-light)"
+                stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span class="gal-placeholder-text">Add Photo</span>
+            </div>
+          </div>
+          <span class="gal-frame-cap">Together</span>
+        </div>
+
+        <div class="gal-frame sz-tall">
+          <span class="gal-frame-num">005</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder">
+              <svg class="gal-placeholder-icon" width="32" height="32" fill="none" stroke="var(--blue-light)"
+                stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span class="gal-placeholder-text">Add Photo</span>
+            </div>
+          </div>
+          <span class="gal-frame-cap">The Proposal</span>
+        </div>
+
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">006</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder">
+              <svg class="gal-placeholder-icon" width="32" height="32" fill="none" stroke="var(--blue-light)"
+                stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span class="gal-placeholder-text">Add Photo</span>
+            </div>
+          </div>
+          <span class="gal-frame-cap">First Date</span>
+        </div>
+
+        <div class="gal-frame sz-wide">
+          <span class="gal-frame-num">007</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder">
+              <svg class="gal-placeholder-icon" width="32" height="32" fill="none" stroke="var(--blue-light)"
+                stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span class="gal-placeholder-text">Add Wide Photo</span>
+            </div>
+          </div>
+          <span class="gal-frame-cap">Adventures</span>
+        </div>
+
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">008</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Memories</span>
+        </div>
+
+        <div class="gal-frame sz-wide">
+          <span class="gal-frame-num">009</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Wide Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">The Ring</span>
+        </div>
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">010</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Laughter</span>
+        </div>
+        <div class="gal-frame sz-tall">
+          <span class="gal-frame-num">011</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Sunrise</span>
+        </div>
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">012</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Forever</span>
+        </div>
+        <div class="gal-frame sz-wide">
+          <span class="gal-frame-num">013</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Wide Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Journey</span>
+        </div>
+        <div class="gal-frame sz-tall">
+          <span class="gal-frame-num">014</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Love</span>
+        </div>
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">015</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">R &amp; R</span>
+        </div>
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">016</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Beginnings</span>
+        </div>
+
+        <!-- DUPLICATE for seamless loop -->
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">001</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Our Story</span>
+        </div>
+        <div class="gal-frame sz-tall">
+          <span class="gal-frame-num">002</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Portrait</span>
+        </div>
+        <div class="gal-frame sz-wide">
+          <span class="gal-frame-num">003</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Wide Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Engagement</span>
+        </div>
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">004</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Together</span>
+        </div>
+        <div class="gal-frame sz-tall">
+          <span class="gal-frame-num">005</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">The Proposal</span>
+        </div>
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">006</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">First Date</span>
+        </div>
+        <div class="gal-frame sz-wide">
+          <span class="gal-frame-num">007</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Wide Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Adventures</span>
+        </div>
+        <div class="gal-frame sz-sq">
+          <span class="gal-frame-num">008</span>
+          <div class="gal-img-wrap">
+            <div class="gal-placeholder"><svg class="gal-placeholder-icon" width="32" height="32" fill="none"
+                stroke="var(--blue-light)" stroke-width="1.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg><span class="gal-placeholder-text">Add Photo</span></div>
+          </div>
+          <span class="gal-frame-cap">Memories</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gal-footer">
+      <p class="gal-caption">Photos will be updated closer to our big day ✦</p>
+      <span class="gal-hint">Hover to pause · Replace placeholders with your photos</span>
+    </div>
+  </section>
+
+  <!-- VENUE — BOARDING PASS -->
+  <section id="venue">
+    <div class="s-wrap bp-wrap">
+      <div class="s-head">
+        <span class="s-tag reveal">Gate Information</span>
+        <h2 class="s-title reveal d1">The <em>Venue</em></h2>
+        <div class="s-divider reveal d2"><span class="s-divider-icon">✦</span></div>
+      </div>
+
+      <div class="bp-duo">
+
+        <!-- ══ BOARDING PASS 1 — CEREMONY ══ -->
+        <div class="boarding-pass reveal">
+          <div class="bp-left">
+            <div class="bp-header">
+              <div class="bp-header-row">
+                <span class="bp-airline">R&amp;R Wedding Airlines</span>
+                <span class="bp-flight-num">RR — 0704</span>
+              </div>
+            </div>
+
+            <div class="bp-route">
+              <div class="bp-iata-grp">
+                <span class="bp-iata">SGL</span>
+                <span class="bp-city">Single Life</span>
+              </div>
+              <div class="bp-arrow">
+                <div class="bp-flight-line">
+                  <div class="bp-dot"></div>
+                  <div class="bp-dash"></div>
+                  <div class="bp-plane-ico">✈</div>
+                  <div class="bp-dash"></div>
+                  <div class="bp-dot"></div>
+                </div>
+              </div>
+              <div class="bp-iata-grp right">
+                <span class="bp-iata">MRD</span>
+                <span class="bp-city">Married Life</span>
+              </div>
+            </div>
+
+            <div class="bp-fields">
+              <div class="bp-field">
+                <span class="bp-lbl">Date</span>
+                <span class="bp-val">Dec 20, 2026</span>
+              </div>
+              <div class="bp-field">
+                <span class="bp-lbl">Boarding Time</span>
+                <span class="bp-val">3:00 PM</span>
+              </div>
+              <div class="bp-field full">
+                <span class="bp-lbl">Ceremony Venue</span>
+                <span class="bp-val">Hacienda Solange, 047 Aguinaldo-Alfonso Rd. Brgy. Esperanza Ilaya, Alfonso, Cavite</span>
+              </div>
+              <div class="bp-field">
+                <span class="bp-lbl">Dress Code</span>
+                <span class="bp-val">Semi Formal · Blue Motif</span>
+              </div>
+              <div class="bp-field">
+                <span class="bp-lbl">Class</span>
+                <span class="bp-val">Forever</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bp-tear"></div>
+
+          <div class="bp-right">
+            <div class="bp-right-identity">
+              <div class="bp-monogram"><span class="bp-mono-init">R&amp;R</span></div>
+              <div class="bp-stub-name">Rossana<br>&amp; Rikard</div>
+              <div class="bp-stub-lbl">Ceremony Pass</div>
+            </div>
+            <div class="bp-right-details">
+              <div class="bp-barcode">
+                <div class="bp-bar" style="width:2px;height:24px;"></div>
+                <div class="bp-bar" style="width:1px;height:16px;"></div>
+                <div class="bp-bar" style="width:3px;height:28px;"></div>
+                <div class="bp-bar" style="width:1px;height:18px;"></div>
+                <div class="bp-bar" style="width:2px;height:24px;"></div>
+                <div class="bp-bar" style="width:1px;height:12px;"></div>
+                <div class="bp-bar" style="width:2px;height:26px;"></div>
+                <div class="bp-bar" style="width:3px;height:20px;"></div>
+                <div class="bp-bar" style="width:1px;height:28px;"></div>
+                <div class="bp-bar" style="width:2px;height:16px;"></div>
+                <div class="bp-bar" style="width:1px;height:22px;"></div>
+                <div class="bp-bar" style="width:2px;height:14px;"></div>
+                <div class="bp-bar" style="width:3px;height:28px;"></div>
+              </div>
+              <div class="bp-gate">
+                <span class="bp-gate-lbl">Gate</span>
+                <span class="bp-gate-val">LOVE</span>
+              </div>
+              <div class="bp-tags">
+                <span class="bp-tag">Seat: Front Pew</span>
+                <span class="bp-tag">✦ Ceremony</span>
+              </div>
+              <a href="https://maps.google.com/?q=Our+Lady+of+the+Most+Holy+Rosary+Parish+Church" target="_blank"
+                class="bp-stub-directions">
+                ✈ &nbsp; Get Directions
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ BOARDING PASS 2 — RECEPTION ══ -->
+        <div class="boarding-pass reveal d1">
+          <div class="bp-left">
+            <div class="bp-header" style="background:linear-gradient(135deg,#1a3a6e 0%,#2a5a9e 60%,#4A90C4 100%);">
+              <div class="bp-header-row">
+                <span class="bp-airline">R&amp;R Wedding Airlines</span>
+                <span class="bp-flight-num">RR — 0704</span>
+              </div>
+            </div>
+
+            <div class="bp-route">
+              <div class="bp-iata-grp">
+                <span class="bp-iata">CRM</span>
+                <span class="bp-city">Ceremony</span>
+              </div>
+              <div class="bp-arrow">
+                <div class="bp-flight-line">
+                  <div class="bp-dot"></div>
+                  <div class="bp-dash"></div>
+                  <div class="bp-plane-ico">✈</div>
+                  <div class="bp-dash"></div>
+                  <div class="bp-dot"></div>
+                </div>
+              </div>
+              <div class="bp-iata-grp right">
+                <span class="bp-iata">RCP</span>
+                <span class="bp-city">Reception</span>
+              </div>
+            </div>
+
+            <div class="bp-fields">
+              <div class="bp-field">
+                <span class="bp-lbl">Date</span>
+                <span class="bp-val">Dec 20, 2026</span>
+              </div>
+              <div class="bp-field">
+                <span class="bp-lbl">Doors Open</span>
+                <span class="bp-val">6:00 PM</span>
+              </div>
+              <div class="bp-field full">
+                <span class="bp-lbl">Reception Venue</span>
+                <span class="bp-val">To follow</span>
+              </div>
+              <div class="bp-field">
+                <span class="bp-lbl">Dress Code</span>
+                <span class="bp-val">Semi Formal · Blue Motif</span>
+              </div>
+              <div class="bp-field">
+                <span class="bp-lbl">Class</span>
+                <span class="bp-val">Celebration</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bp-tear"></div>
+
+          <div class="bp-right" style="background:linear-gradient(175deg,#ddeef8 0%,#c0d8ee 55%,#a8c8e0 100%);">
+            <div class="bp-right-identity">
+              <div class="bp-monogram"><span class="bp-mono-init">R&amp;R</span></div>
+              <div class="bp-stub-name">Rossana<br>&amp; Rikard</div>
+              <div class="bp-stub-lbl">Reception Pass</div>
+            </div>
+            <div class="bp-right-details">
+              <div class="bp-barcode">
+                <div class="bp-bar" style="width:1px;height:20px;"></div>
+                <div class="bp-bar" style="width:3px;height:28px;"></div>
+                <div class="bp-bar" style="width:1px;height:14px;"></div>
+                <div class="bp-bar" style="width:2px;height:26px;"></div>
+                <div class="bp-bar" style="width:3px;height:18px;"></div>
+                <div class="bp-bar" style="width:1px;height:28px;"></div>
+                <div class="bp-bar" style="width:2px;height:22px;"></div>
+                <div class="bp-bar" style="width:1px;height:16px;"></div>
+                <div class="bp-bar" style="width:3px;height:28px;"></div>
+                <div class="bp-bar" style="width:2px;height:12px;"></div>
+                <div class="bp-bar" style="width:1px;height:24px;"></div>
+                <div class="bp-bar" style="width:2px;height:20px;"></div>
+                <div class="bp-bar" style="width:1px;height:28px;"></div>
+              </div>
+              <div class="bp-gate">
+                <span class="bp-gate-lbl">Gate</span>
+                <span class="bp-gate-val">JOY</span>
+              </div>
+              <div class="bp-tags">
+                <span class="bp-tag">Seat: Assigned</span>
+                <span class="bp-tag">✦ Reception</span>
+              </div>
+              <a href="https://maps.google.com/?q=The+Grand+Pavilion+1280+Elegance+Blvd" target="_blank"
+                class="bp-stub-directions">
+                ✈ &nbsp; Get Directions
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end bp-duo -->
+    </div>
+  </section>
+
+  <!-- HASHTAG BAND -->
+  <section id="hashtag" style="padding:4rem 4%;">
+    <div class="s-wrap">
+      <span class="ht-label">Our Wedding Hashtag</span>
+      <span class="ht-tag">#ROSSANAmazinglovestorywithRIKARD</span>
+      <p class="ht-note">Share your photos on social media — we'd love to see your captures! 📸</p>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section id="faqs">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-tag reveal">Passenger Inquiries</span>
+        <h2 class="s-title reveal d1">Frequently Asked <em>Questions</em></h2>
+        <div class="s-divider reveal d2"><span class="s-divider-icon">✦</span></div>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Is the event kid-friendly?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">We kindly request that the reception be an adults-only event so all guests can relax and
+            enjoy fully. We appreciate your understanding and hope you can arrange childcare for the evening.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Is there parking available?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Yes, complimentary parking is available at the venue. Attendants will be on-site to assist
+            you. We also encourage carpooling with fellow guests if possible.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Will there be a shuttle service?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">We are arranging shuttle service from select pickup locations to the venue. Departure times
+            will be shared closer to the event. Details will be included in your physical invitation.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            What time should I arrive?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Doors open at 3:00 PM. We recommend arriving at least 20–30 minutes before the ceremony
+            begins at 3:30 PM so you can be comfortably seated.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Can I post photos on social media?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Absolutely! We'd love to see your photos — please refrain from posting during the ceremony
+            itself. After the ceremony, share away using our hashtag so we can find all your wonderful shots!</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Is there a gift registry?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Your presence is our greatest gift! If you wish to give, we have prepared a gift registry
+            and also welcome monetary gifts through our e-wallet or bank details available at the reception.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Who do I contact for questions?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Please reach out to us at bebelakwatsera@gmail.com or message us on [social media handle].
+            We're happy to help with any questions you may have!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp">
+    <div class="s-wrap rsvp-inner">
+      <div class="s-head">
+        <span class="s-tag reveal">Confirm Your Seat</span>
+        <h2 class="s-title reveal d1">Kindly <em>RSVP</em></h2>
+        <div class="s-divider reveal d2"><span class="s-divider-icon">✦</span></div>
+      </div>
+
+      <div class="rsvp-ticket reveal">
+        <span class="rsvp-icon">✈</span>
+        <h3 class="rsvp-heading">Will you join us?</h3>
+        <p class="rsvp-body">
+          We would be truly honoured to have you celebrate this special day with us. Please let us know if you'll be
+          attending by completing our short RSVP form.
+        </p>
+        <span class="rsvp-deadline">Kindly respond by October 10, 2026</span>
+        <br><br>
+        <a href="https://forms.gle/wZbY6d34SPA2bcULA" target="_blank" rel="noopener noreferrer" class="rsvp-btn">
+          Confirm My Seat &nbsp;→
+        </a>
+        <p class="rsvp-hint">
+          Having trouble? <a href="https://forms.gle/wZbY6d34SPA2bcULA" target="_blank">Click here</a> to open the form
+          directly.<br>
+          Questions? Reach us at <a href="bebelakwatsera@gmail.com">our email</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SEAT FINDER -->
+  <section id="seat-finder">
+    <div class="s-wrap sf-wrap">
+      <div class="s-head" style="margin-bottom:0;">
+        <span class="s-tag reveal">Gate Assignment</span>
+        <h2 class="s-title reveal d1">Find Your <em>Seat</em></h2>
+        <div class="s-divider reveal d2"><span class="s-divider-icon">✦</span></div>
+      </div>
+
+      <div class="sf-layout reveal d1">
+        <!-- QR -->
+        <div class="sf-qr-side">
+          <div class="sf-qr-outer">
+            <img class="sf-qr-img"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=336x336&color=0D1B3E&bgcolor=F4F8FB&data=https%3A%2F%2Fyour-seating-link-here.com&qzone=2&format=png"
+              alt="Scan to find your seat" loading="lazy" />
+          </div>
+          <span class="sf-qr-caption">Scan to find your seat</span>
+        </div>
+
+        <!-- Text + button -->
+        <div class="sf-text-side">
+          <span class="sf-eyebrow">R&amp;R Wedding Airlines · RR–0704</span>
+          <h3 class="sf-heading">Your seat<br>is waiting.</h3>
+          <p class="sf-body">
+            Scan the QR code or tap the button below<br>
+            to view the seating chart and find<br>
+            your assigned place for the celebration.
+          </p>
+          <hr class="sf-sep">
+          <a href="https://your-seating-link-here.com" target="_blank" rel="noopener noreferrer" class="sf-btn">
+            ✈ &nbsp; Find My Seat
+          </a>
+          <span class="sf-hint">Link goes live closer to the wedding date.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-passport-stamp">
+      <span class="footer-stamp-text">R&amp;R</span>
+    </div>
+    <span class="footer-couple">Rossana &amp; Rikard</span>
+    <span class="footer-date">20 Dec 2026 &nbsp;·&nbsp; Philippines</span>
+    <div class="footer-rule"></div>
+    <p class="footer-note">Made with love ♡ &nbsp;·&nbsp; We can't wait to embark on forever with you</p>
+  </footer>
+
+  <!-- MUSIC PLAYER -->
+  <div id="music-player">
+    <span id="music-label">♪ Our Song</span>
+    <button id="music-toggle" aria-label="Toggle music">
+      <svg id="icon-play" viewBox="0 0 24 24">
+        <path d="M8 5.14v14l11-7-11-7z" />
+      </svg>
+      <svg id="icon-pause" viewBox="0 0 24 24" style="display:none">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+      </svg>
+    </button>
+  </div>
+
+  <audio id="bg-music" loop preload="auto">
+    <source
+      src="music.mp3"
+      type="audio/mpeg">
+  </audio>
+
+  <script>
+    /* ── STARS ── */
+    (function () {
+      const c = document.getElementById('heroStars');
+      for (let i = 0; i < 120; i++) {
+        const s = document.createElement('div');
+        s.className = 'hero-star';
+        const sz = Math.random() * 2 + 0.5;
+        s.style.cssText = `
+      width:${sz}px;height:${sz}px;
+      top:${Math.random() * 100}%;left:${Math.random() * 100}%;
+      --dur:${2 + Math.random() * 4}s;
+      --del:${Math.random() * 5}s;
+      --op:${0.3 + Math.random() * 0.7};
+    `;
+        c.appendChild(s);
+      }
+    })();
+
+    /* ── PASSPORT OVERLAY ── */
+    function openPassport() {
+      const wrap = document.getElementById('passportWrap');
+      const overlay = document.getElementById('passport-overlay');
+      const btnWrap = document.getElementById('enter-btn-wrap');
+
+      btnWrap.style.opacity = '0';
+      btnWrap.style.pointerEvents = 'none';
+      wrap.classList.add('open');
+
+      tryPlay();
+
+      setTimeout(() => {
+        overlay.classList.add('exit');
+        document.body.style.overflow = 'auto';
+        document.body.style.overflowX = 'hidden';
+        setTimeout(() => { overlay.style.display = 'none'; }, 1000);
+      }, 4000);
+    }
+
+    /* ── COUNTDOWN ── */
+    const WEDDING = new Date('2026-07-04T15:00:00+08:00');
+    function tick() {
+      const diff = WEDDING - new Date();
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<p style="font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:1.4rem;color:var(--blue-light);padding:1.5rem 2rem;">Today is the day! 🥂</p>';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      // section countdown
+      document.getElementById('cds-d').textContent = String(d).padStart(2, '0');
+      document.getElementById('cds-h').textContent = String(h).padStart(2, '0');
+      document.getElementById('cds-m').textContent = String(m).padStart(2, '0');
+      document.getElementById('cds-s').textContent = String(s).padStart(2, '0');
+    }
+    tick(); setInterval(tick, 1000);
+
+    /* ── SCROLL REVEAL ── */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* ── NAV ── */
+    function toggleNav() {
+      const n = document.getElementById('navLinks');
+      const b = document.getElementById('hamburgerBtn');
+      n.classList.toggle('open');
+      b.classList.toggle('open');
+    }
+    function closeNav() {
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('hamburgerBtn').classList.remove('open');
+    }
+
+    /* ── FAQ ── */
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!open) item.classList.add('open');
+    }
+
+    /* ── MUSIC ── */
+    const audio = document.getElementById('bg-music');
+    const btn = document.getElementById('music-toggle');
+    const iPlay = document.getElementById('icon-play');
+    const iPause = document.getElementById('icon-pause');
+    let started = false;
+
+    function setPlaying(p) {
+      if (p) { iPlay.style.display = 'none'; iPause.style.display = ''; btn.classList.add('playing'); }
+      else { iPlay.style.display = ''; iPause.style.display = 'none'; btn.classList.remove('playing'); }
+    }
+    function tryPlay() {
+      if (started) return;
+      audio.volume = 0.4;
+      audio.play().then(() => { setPlaying(true); started = true; }).catch(() => { });
+    }
+    btn.addEventListener('click', () => {
+      if (audio.paused) { audio.volume = 0.4; audio.play().then(() => setPlaying(true)).catch(() => { }); }
+      else { audio.pause(); setPlaying(false); }
+      started = true;
+    });
+    document.addEventListener('click', tryPlay, { once: true });
+    document.addEventListener('scroll', tryPlay, { once: true });
+    document.addEventListener('touchstart', tryPlay, { once: true });
+  </script>
+</body>
+
+</html>
